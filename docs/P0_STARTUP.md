@@ -49,7 +49,7 @@ P0_RUN_ARGS=(
 "$P0_PYTHON" "${P0_RUN_ARGS[@]}"
 ```
 
-このBash記法の案内自体は、今回のWindowsでの案内確認では実行していない。P0本体のLinux動作は、独立監査の結果を参照する。
+LinuxでのP0動作は末尾の独立監査で確認できます。
 
 ## 一輪で止めて保存する
 
@@ -115,4 +115,4 @@ P0 ZIPは3,498,756 bytes、SHA-256は次の値。受渡し時は実ファイル�
 
 監査で一度、再構築の成功ログと後刻のZIP実体が一致しなかった。原因は未特定のまま記録され、別出力先での再構築は全バイト一致した。ログだけを最終ファイルの照合に代用しない。
 
-[独立監査の固定報告](https://github.com/residual-chart-lab/time-engine/blob/1583d9a84800ed0259340db4eb1f07fcc4c5e8a0/research/astra-e2-p0-audit-2026-10-24/REVIEW.md)。ZIP内の未監査フラグは作成時点の記録であり、その後に監査PASSとなった。今回変更したのはこの外側の案内で、模型や認証条件は変更していない。
+[独立監査の固定報告](https://github.com/residual-chart-lab/time-engine/blob/1583d9a84800ed0259340db4eb1f07fcc4c5e8a0/research/astra-e2-p0-audit-2026-10-24/REVIEW.md)。確認対象は固定したP0アーカイブです。
