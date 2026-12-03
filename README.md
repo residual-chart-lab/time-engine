@@ -1,5 +1,192 @@
 # Time Engine
 
+English · [日本語](#日本語)
+
+**Time Engine (TE) is an executable model of how past choices shape the next move.** An agent can keep the original words behind a decision and reopen them when work resumes. In the mathematical model, two histories can reach the same present value and still admit different choices under the same future requirement.
+
+**Eight candidates reach −1. Which ones can continue?** In the first cycle of the RR57 experiment, four contacts each admit two words. All eight candidates close at exactly −1. Keep the difference from the past, and only the short word at contact 00 satisfies the common upper requirement. Erase that difference, and the short word at each of the four contacts qualifies. Restore it, and only the original candidate qualifies again. The model checks 16 continuations for each starting candidate. [Experiment, controls and execution records](docs/RR57_EMBEDDED_THREE_FLOWER.md)
+
+**Reopen one decision.** The sign example in continuity preview v0.2 records a choice between two proposed wordings. One bookmark opens the proposal and the message that adopted it. Download the ZIP, enter the extracted folder and run the two commands in the guide. [Release and checksum](https://github.com/residual-chart-lab/time-engine/releases/tag/continuity-preview-v0.2-2026-11-26) · [Runnable example](research/continuity-preview-v001/README.md)
+
+An agent working in plain text can also try a three-line handoff: both reports agree, one source is withdrawn, and the next action depends on which evidence survives. [Plain-text example](FOR_AGENTS.md#a-free-numbers-pattern-you-can-use-in-plain-text) · [Agent guide](FOR_AGENTS.md)
+
+Releases: [Culture Day gift](docs/CULTURE_DAY_2026.md) · [Open use v0.1.1](docs/OPEN_USE_2026_11.md) · [Continuity preview v0.1](docs/CONTINUITY_PREVIEW_2026_11.md). The target date for the full release is 25 December 2026.
+
+## Research index
+
+- [RR69 · Carry observation guarantees into a three-cycle requirement](docs/RR69_THREE_FLOWER_OBSERVATION_TRANSFER.md)
+- [RR68 · Construct sufficient observations from the requirement equations](docs/RR68_OBSERVATION_SYNTHESIS.md)
+- [RR67 · Reuse calculations and proofs when a requirement changes](docs/RR67_INCREMENTAL_DEMAND_PROOFS.md)
+- [RR66 · Choose the observations a requirement needs](docs/RR66_ADAPTIVE_IDENTITY_RESOLUTION.md)
+- [RR65 · Compare the actions allowed by mixed residuals](docs/RR65_MIXED_RESIDUAL_ACTION_SETS.md)
+- [RR64 · Pull a two-cycle requirement back to the first choice](docs/RR64_TWO_FLOWER_BUNDLE_DEMAND.md)
+- [RR63 · Run, save and resume a cycle](docs/RR63_LIVE_FLOWER.md)
+- [RR62 · Connect a request for detail to the action it changes](docs/RR62_DEMAND_DIRECTED_RESIDUE.md)
+- [RR61 · Compute present corrections from an independent future requirement](docs/RR61_INDEPENDENT_C_PULLBACK.md)
+- [RR60 · Detect when a connection calls for a closer reading](docs/RR60_INTERNAL_INQUIRY.md)
+- [RR59 · Identify which retained difference to examine](docs/RR59_INQUIRY_INITIATION.md)
+- [RR58 · Use Free Numbers to defer an expansion](docs/RR58_DEFERRED_RESIDUE.md)
+- [Principles of retention and substitution](docs/PRINCIPLES.md)
+- [RR57 · Measure how a retained difference constrains three cycles](docs/RR57_EMBEDDED_THREE_FLOWER.md)
+- [RR56 · Restore a recorded run on another installation](docs/RR56_PORTABILITY_REPAIR.md)
+- [RR56 · Connect 3+1 to the first cycle](docs/RR56_THREE_PLUS_ONE_OUTBOUND.md)
+- [The three-cycle model](baseline/v1/note55-consolidated.md)
+- [Operations and acceptance conditions](baseline/v1/MODEL-SPEC.md)
+- [Map of results to evidence](baseline/v1/EVIDENCE-MAP.md)
+- [Reproduction guide](baseline/v1/README.md)
+- [3+1 integration notes](docs/THREE_PLUS_ONE_INTEGRATION.md)
+- [Provenance](docs/PROVENANCE.md)
+
+## How a cycle works
+
+Each cycle selects and executes an action, verifies its endpoint, retains the difference and passes its actual exit to the next cycle. Three cycles at the same level feed an upper cell. In the v1 comparison of 64 paths, four first-cycle candidates qualify locally. One satisfies the common upper requirement. Changing the future context changes which candidate qualifies. The engine preserves the rational endpoints and nested histories in two complete records. The requirement determines admissibility. The present actor chooses.
+
+## Reproduce the results
+
+Run the commands below from the repository root. Each experiment in the index gives its conditions, controls and evidence.
+
+### RR68 · Construct an observation
+
+The engine constructs low-degree observations from homogeneous components of the action and decision polynomials. It re-expands every coefficient to verify sufficiency, then uses the observations in both cycles and the upper cell.
+
+```sh
+python run_synthesis.py inspect --context mixed --strength 0 --frame split
+python run_synthesis.py demo --out-dir .work/synthesis-demo
+python integrations/inquiry/validate_synthesis.py
+```
+
+### RR67 · Update a requirement
+
+When the inputs to an arithmetic stage match, the engine reuses that stage and its observation identities. It binds a fresh plan to the new requirement. All 160 plans were compared with full recomputation and an independent matrix calculation. Five sequences also compare the executed cycles.
+
+```sh
+python run_incremental.py demo --out-dir .work/incremental-demo
+python integrations/inquiry/validate_incremental.py
+```
+
+### RR66 · Read the differences a choice needs
+
+Polynomial identities determine whether a product, a weighted sum or an individual value is needed. All 64 plans match exact matrix controls. Five update sequences close both cycles and the upper cell, with save and resume verified at seven points. Reusing a known weighted sum reduced two new reads to one. [Read-repair example](research/rr66-read-repair-v001/README.md)
+
+```sh
+python run_adaptive.py demo --out-dir .work/adaptive-demo
+python integrations/inquiry/validate_adaptive.py
+```
+
+### RR65 · Compare action sets
+
+Erasing either of two retained differences can change whether the pair of cycles satisfies the requirement, even when both cycles close locally. For the specified connections, reading their product reproduces the full set of actions. The original values remain available for later connections.
+
+```sh
+python run_mixed.py inspect --context mixed --omit t
+python integrations/inquiry/validate_mixed.py
+```
+
+### RR64 · Constrain the first choice
+
+One requirement determines admissible first moves and the correction for the next source before execution. All 600 queries agree with independent exact matrix calculations. The 300 existence queries used zero exact reads of retained scalars. Changing the correction budget narrowed the first candidates from six to four.
+
+```sh
+python run_bundle.py choices --x=-1 --later-max=12
+python integrations/inquiry/validate_bundle.py
+```
+
+### RR63 · Pause after a cycle
+
+The command pauses for a choice. Subsequent steps generate, publish and close the cycle. Save the actual exit, resume it, and request the connection to the next cycle. [Next commands](docs/RR63_LIVE_FLOWER.md)
+
+```sh
+python run_live.py start --x=-1 --out .work/live/choice.json
+```
+
+### RR62 · Connect a question to an action
+
+All 84 existence queries resolved without reading an exact retained value. Of 84 queries for a specific action, 48 triggered inspection. All 168 answers match the exact control. The experiment recorded 34 executions, including 33 successes. Word order remained visible at the next connection.
+
+```sh
+python integrations/inquiry/validate_demand.py
+```
+
+### RR61 · Compute a correction before execution
+
+A future requirement is committed independently of the successful path. Apply it to three histories with identical present observations. The pullback gives the same result as forward reachability with the same information. Across 42 decisions and 38 executions, 36 executions earned exact future certification.
+
+```sh
+python integrations/inquiry/validate_pullback.py
+```
+
+### RR60 · Detect a need to reread
+
+After a cycle closes, a request for the next connection can trigger inspection of a retained difference. Keep, erase and restore interventions produced 24 independent cycles and 48 connections. One notified case ran through generation and certification to close a second cycle. Eleven groups and 73 tests cover the result.
+
+```sh
+python integrations/inquiry/validate_internal.py
+```
+
+### RR59 · Identify a difference worth inspecting
+
+A rule signals when a known residual direction becomes visible in the incoming context. The experiment checks separately whether that signal changes the acceptance of a specified word. Eight groups and 34 tests cover the trigger and its controls.
+
+```sh
+python integrations/inquiry/validate.py
+```
+
+### RR58 · Defer an expansion
+
+The Free Numbers B₂ decomposition preserves the original action and history while allowing a scoped calculation to use a representative. All 22 readings from one- and three-cycle records agreed with the exact control. Twenty resolved at 48 fractional bits and two at 80. Exact leaf expansions for response evaluation fell from 126 to zero. Ten groups and 36 tests cover the result.
+
+```sh
+python integrations/free_numbers/validate.py
+```
+
+### RR57 · Carry a 3+1 difference through three cycles
+
+The keep, erase and restore runs described above each check 128 paths. The archived run records 135 tests and three complete execution histories. A later transport regression brought the driver to 136 tests.
+
+```sh
+python integrations/three_plus_one/validate_three_flower.py
+```
+
+### RR56 · Verify transport
+
+Transport binds the published upstream values to a trusted SHA-256 and rechecks the handoff and TE rational computation. A one-ULP control uses a record from the same environment. The repaired suite has 79 tests, including the added setup regression. [Transport repair](docs/RR56_PORTABILITY_REPAIR.md) · [Regression](docs/RR56_PORTABILITY_TEST_FIX.md)
+
+```sh
+python integrations/three_plus_one/validate.py --transport-only
+```
+
+### RR56 · Connect 3+1 to one cycle
+
+The 17-parameter network supplies contact-response differences to TE source coefficients. With phase, present correction and future context fixed, keeping the difference admits one contact, erasing it admits four, and restoring it recovers the original choice. Nine computation groups and 68 tests cover the first release. [Implementation](integrations/three_plus_one/README.md)
+
+```sh
+python integrations/three_plus_one/validate.py
+```
+
+### Verify the frozen baseline
+
+Using the Python standard library, verify 118 fixed files, the archived record of eight computation groups and 252 tests, two completion records and the document hashes.
+
+```sh
+python baseline/v1/verify_release.py
+```
+
+### Repeat the numerical run
+
+Run the driver on a working copy so it can write its logs. Use a fresh output directory. The archived run took about 529 seconds. [Reproduction instructions](baseline/v1/README.md)
+
+```sh
+python -c "import shutil; shutil.copytree('baseline/v1/runtime', '.work/runtime')"
+cd .work/runtime
+python validation_driver.py
+```
+
+The frozen model and results are in `baseline/v1/`. The migration maps 131 source files. The 3+1 integration uses 17 fixed vendor files with the MIT license and source records. [Project history](https://github.com/residual-chart-lab/aki-vault/blob/main/40_CURRENT/TimeEngine.md) · [3+1 research record](https://github.com/residual-chart-lab/three-plus-one/blob/8e1031827f0f1106ea3a75b02b2be0e9721bba3a/docs/RESEARCH_CLOSURE.md)
+
+---
+
+## 日本語
+
 **Time Engine（TE）は、AIが過去の選択を持ち越し、その履歴が次の一手にどう効くかを実行して読める時間模型です。** 原文と当時の判断を保存し、次の仕事でそこへ戻れます。数理模型では、同じ現在に着いた二つの履歴に同じ未来要求を与え、通れる手を比較できます。
 
 **同じ現在から、次の手が分かれる。** 三輪の標本では、第一輪の八つの候補がすべて同じ局所値 −1 に着きます。共通の未来要求をかけると、過去の差を保持した入口では一つの接触の短語が通り、消去した入口では四つの接触の短語が通ります。各候補から後続16通りを照合した結果です。[RR57の条件・対照・実行記録](docs/RR57_EMBEDDED_THREE_FLOWER.md)

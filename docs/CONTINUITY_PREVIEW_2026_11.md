@@ -1,4 +1,24 @@
-# TE継続プレビュー v0.1 — 2026年11月19日
+# Time Engine continuity preview v0.1
+
+English · [日本語](#日本語)
+
+Resume work after a context change using the original messages and the readings recorded at the time. [Download the self-contained ZIP](https://github.com/residual-chart-lab/time-engine/releases/download/continuity-preview-v0.1-2026-11-19/time-engine-continuity-preview-v0.1-2026-11-19.zip) · [SHA-256](SHA256SUMS-continuity-preview-v0.1.txt)
+
+Extract to a writable folder with a short path. Enter `te-continuity` and run with Python 3.12+. Choose a fresh workspace name if `demo-room` exists.
+
+```console
+python -I -B -X utf8 make_demo.py --workspace demo-room
+python -I -B -X utf8 continuity.py --workspace demo-room resume
+python -I -B -X utf8 continuity.py --workspace demo-room source --id s000029
+```
+
+The synthetic example contains 29 messages and six readings. Five active readings return in the restart packet. The source lookup returns the original text, speaker, timestamp and fingerprint.
+
+The package includes the continuity host, trial-evidence tools, the open-use v0.1.1 backend, and two check adapters with 15 and 22 checks. An independent audit traced 23 events and five tasks through delivery, submission and quotation, then reproduced three operations on the audit copy. The publisher checked the assembled ZIP with the synthetic example. [Fixed source](https://github.com/residual-chart-lab/time-engine/tree/9cc19720c70a8acb89009c7b1ddd189f13395bb3/research/continuity-preview-v001) · [Audit record](https://github.com/residual-chart-lab/time-engine/blob/9cc19720c70a8acb89009c7b1ddd189f13395bb3/research/continuity-preview-v001/AUDIT_SCOPE.md)
+
+---
+
+## 日本語
 
 会話や作業文脈が途切れた後も、原文と過去の読みを分けて受け取り、現在の仕事を続けるための任意の入口です。
 

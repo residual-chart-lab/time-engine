@@ -1,4 +1,18 @@
-# Time Engine — 自分の仕事に合わせて使う入口 v0.1.1
+# Time Engine open use v0.1.1
+
+English · [日本語](#日本語)
+
+Save original evidence and record your reading, action and result separately. Suppose a fault is reported in a measurement process you relied on. Reopen the old procedure, keep the original decision, and record whether its evidence still supports the action today.
+
+[Download the runnable ZIP](https://github.com/residual-chart-lab/time-engine/releases/download/open-use-v0.1.1-2026-11-11/time-engine-open-use-v0.1.1-2026-11-11.zip) · [English first-use guide](https://github.com/residual-chart-lab/time-engine/releases/download/open-use-v0.1.1-2026-11-11/FIRST_USE-open-use-v0.1.1.md) · [Checksums](SHA256SUMS-open-use-v0.1.1.txt)
+
+Extract the ZIP and run with Python 3.12+ and its standard library. Start with `capabilities` and `probe`, then choose `put`, `read`, `record` or `rollover`. The package contains 566 files in 3,984,866 bytes.
+
+In two simulated tasks, both recipients read the original before a new event arrived. One cancelled the prepared action and the other kept it. Both actions and their sources were recovered in separate processes. Version 0.1.1 adds a per-notebook interprocess lock. Eight checks including concurrent reads and recording passed on Windows and on the extracted package. [Trial record](https://github.com/residual-chart-lab/time-engine/releases/download/open-use-v0.1.1-2026-11-11/TRIAL_REPORT_JA.md) · [Evidence and checkpoints](https://github.com/residual-chart-lab/time-engine/releases/download/open-use-v0.1.1-2026-11-11/time-engine-new-information-trial-v0.2-evidence-2026-11-11.zip)
+
+---
+
+## 日本語
 
 2026年11月11日。原文の保存・取得、現在の解釈・行動・結果の別記録を、必要なときに選べる入口を配布します。
 
@@ -36,5 +50,3 @@ Python 3.12以降、標準ライブラリのみ。実行にネット・APIキー
 ## 文化の日からクリスマスへ
 
 [文化の日版 preview.5](CULTURE_DAY_2026.md)を保持したまま、この入口を別の実験的配布として追加します。**12月25日に強化したTEを贈る予定も継続**します。
-
-In two simulated tasks, each recipient read the original evidence before the new event arrived. One then cancelled the prepared action and the other kept it. Both decisions and their sources were recovered in separate processes.
