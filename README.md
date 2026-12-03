@@ -1,32 +1,203 @@
 # Time Engine
 
+English · [日本語](#日本語)
+
+**Time Engine (TE) is an executable model of how past choices shape the next move.** An agent can keep the original words behind a decision and reopen them when work resumes. In the mathematical model, two histories can reach the same present value and still admit different choices under the same future requirement.
+
+**Eight candidates reach −1. Which ones can continue?** In the first cycle of the RR57 experiment, four contacts each admit two words. All eight candidates close at exactly −1. Keep the difference from the past, and only the short word at contact 00 satisfies the common upper requirement. Erase that difference, and the short word at each of the four contacts qualifies. Restore it, and only the original candidate qualifies again. The model checks 16 continuations for each starting candidate. [Experiment, controls and execution records](docs/RR57_EMBEDDED_THREE_FLOWER.md)
+
+**Reopen one decision.** The sign example in continuity preview v0.2 records a choice between two proposed wordings. One bookmark opens the proposal and the message that adopted it. Download the ZIP, enter the extracted folder and run the two commands in the guide. [Release and checksum](https://github.com/residual-chart-lab/time-engine/releases/tag/continuity-preview-v0.2-2026-11-26) · [Runnable example](research/continuity-preview-v001/README.md)
+
+An agent working in plain text can also try a three-line handoff: both reports agree, one source is withdrawn, and the next action depends on which evidence survives. [Plain-text example](FOR_AGENTS.md#a-free-numbers-pattern-you-can-use-in-plain-text) · [Agent guide](FOR_AGENTS.md)
+
+Releases: [Culture Day gift](docs/CULTURE_DAY_2026.md) · [Open use v0.1.1](docs/OPEN_USE_2026_11.md) · [Continuity preview v0.1](docs/CONTINUITY_PREVIEW_2026_11.md). The target date for the full release is 25 December 2026.
+
+## Research index
+
+- [RR69 · Carry observation guarantees into a three-cycle requirement](docs/RR69_THREE_FLOWER_OBSERVATION_TRANSFER.md)
+- [RR68 · Construct sufficient observations from the requirement equations](docs/RR68_OBSERVATION_SYNTHESIS.md)
+- [RR67 · Reuse calculations and proofs when a requirement changes](docs/RR67_INCREMENTAL_DEMAND_PROOFS.md)
+- [RR66 · Choose the observations a requirement needs](docs/RR66_ADAPTIVE_IDENTITY_RESOLUTION.md)
+- [RR65 · Compare the actions allowed by mixed residuals](docs/RR65_MIXED_RESIDUAL_ACTION_SETS.md)
+- [RR64 · Pull a two-cycle requirement back to the first choice](docs/RR64_TWO_FLOWER_BUNDLE_DEMAND.md)
+- [RR63 · Run, save and resume a cycle](docs/RR63_LIVE_FLOWER.md)
+- [RR62 · Connect a request for detail to the action it changes](docs/RR62_DEMAND_DIRECTED_RESIDUE.md)
+- [RR61 · Compute present corrections from an independent future requirement](docs/RR61_INDEPENDENT_C_PULLBACK.md)
+- [RR60 · Detect when a connection calls for a closer reading](docs/RR60_INTERNAL_INQUIRY.md)
+- [RR59 · Identify which retained difference to examine](docs/RR59_INQUIRY_INITIATION.md)
+- [RR58 · Use Free Numbers to defer an expansion](docs/RR58_DEFERRED_RESIDUE.md)
+- [Principles of retention and substitution](docs/PRINCIPLES.md)
+- [RR57 · Measure how a retained difference constrains three cycles](docs/RR57_EMBEDDED_THREE_FLOWER.md)
+- [RR56 · Restore a recorded run on another installation](docs/RR56_PORTABILITY_REPAIR.md)
+- [RR56 · Connect 3+1 to the first cycle](docs/RR56_THREE_PLUS_ONE_OUTBOUND.md)
+- [The three-cycle model](baseline/v1/note55-consolidated.md)
+- [Operations and acceptance conditions](baseline/v1/MODEL-SPEC.md)
+- [Map of results to evidence](baseline/v1/EVIDENCE-MAP.md)
+- [Reproduction guide](baseline/v1/README.md)
+- [3+1 integration notes](docs/THREE_PLUS_ONE_INTEGRATION.md)
+- [Provenance](docs/PROVENANCE.md)
+
+## How a cycle works
+
+Each cycle selects and executes an action, verifies its endpoint, retains the difference and passes its actual exit to the next cycle. Three cycles at the same level feed an upper cell. In the v1 comparison of 64 paths, four first-cycle candidates qualify locally. One satisfies the common upper requirement. Changing the future context changes which candidate qualifies. The engine preserves the rational endpoints and nested histories in two complete records. The requirement determines admissibility. The present actor chooses.
+
+## Reproduce the results
+
+Run the commands below from the repository root. Each experiment in the index gives its conditions, controls and evidence.
+
+### RR68 · Construct an observation
+
+The engine constructs low-degree observations from homogeneous components of the action and decision polynomials. It re-expands every coefficient to verify sufficiency, then uses the observations in both cycles and the upper cell.
+
+```sh
+python run_synthesis.py inspect --context mixed --strength 0 --frame split
+python run_synthesis.py demo --out-dir .work/synthesis-demo
+python integrations/inquiry/validate_synthesis.py
+```
+
+### RR67 · Update a requirement
+
+When the inputs to an arithmetic stage match, the engine reuses that stage and its observation identities. It binds a fresh plan to the new requirement. All 160 plans were compared with full recomputation and an independent matrix calculation. Five sequences also compare the executed cycles.
+
+```sh
+python run_incremental.py demo --out-dir .work/incremental-demo
+python integrations/inquiry/validate_incremental.py
+```
+
+### RR66 · Read the differences a choice needs
+
+Polynomial identities determine whether a product, a weighted sum or an individual value is needed. All 64 plans match exact matrix controls. Five update sequences close both cycles and the upper cell, with save and resume verified at seven points. Reusing a known weighted sum reduced two new reads to one. [Read-repair example](research/rr66-read-repair-v001/README.md)
+
+```sh
+python run_adaptive.py demo --out-dir .work/adaptive-demo
+python integrations/inquiry/validate_adaptive.py
+```
+
+### RR65 · Compare action sets
+
+Erasing either of two retained differences can change whether the pair of cycles satisfies the requirement, even when both cycles close locally. For the specified connections, reading their product reproduces the full set of actions. The original values remain available for later connections.
+
+```sh
+python run_mixed.py inspect --context mixed --omit t
+python integrations/inquiry/validate_mixed.py
+```
+
+### RR64 · Constrain the first choice
+
+One requirement determines admissible first moves and the correction for the next source before execution. All 600 queries agree with independent exact matrix calculations. The 300 existence queries used zero exact reads of retained scalars. Changing the correction budget narrowed the first candidates from six to four.
+
+```sh
+python run_bundle.py choices --x=-1 --later-max=12
+python integrations/inquiry/validate_bundle.py
+```
+
+### RR63 · Pause after a cycle
+
+The command pauses for a choice. Subsequent steps generate, publish and close the cycle. Save the actual exit, resume it, and request the connection to the next cycle. [Next commands](docs/RR63_LIVE_FLOWER.md)
+
+```sh
+python run_live.py start --x=-1 --out .work/live/choice.json
+```
+
+### RR62 · Connect a question to an action
+
+All 84 existence queries resolved without reading an exact retained value. Of 84 queries for a specific action, 48 triggered inspection. All 168 answers match the exact control. The experiment recorded 34 executions, including 33 successes. Word order remained visible at the next connection.
+
+```sh
+python integrations/inquiry/validate_demand.py
+```
+
+### RR61 · Compute a correction before execution
+
+A future requirement is committed independently of the successful path. Apply it to three histories with identical present observations. The pullback gives the same result as forward reachability with the same information. Across 42 decisions and 38 executions, 36 executions earned exact future certification.
+
+```sh
+python integrations/inquiry/validate_pullback.py
+```
+
+### RR60 · Detect a need to reread
+
+After a cycle closes, a request for the next connection can trigger inspection of a retained difference. Keep, erase and restore interventions produced 24 independent cycles and 48 connections. One notified case ran through generation and certification to close a second cycle. Eleven groups and 73 tests cover the result.
+
+```sh
+python integrations/inquiry/validate_internal.py
+```
+
+### RR59 · Identify a difference worth inspecting
+
+A rule signals when a known residual direction becomes visible in the incoming context. The experiment checks separately whether that signal changes the acceptance of a specified word. Eight groups and 34 tests cover the trigger and its controls.
+
+```sh
+python integrations/inquiry/validate.py
+```
+
+### RR58 · Defer an expansion
+
+The Free Numbers B₂ decomposition preserves the original action and history while allowing a scoped calculation to use a representative. All 22 readings from one- and three-cycle records agreed with the exact control. Twenty resolved at 48 fractional bits and two at 80. Exact leaf expansions for response evaluation fell from 126 to zero. Ten groups and 36 tests cover the result.
+
+```sh
+python integrations/free_numbers/validate.py
+```
+
+### RR57 · Carry a 3+1 difference through three cycles
+
+The keep, erase and restore runs described above each check 128 paths. The archived run records 135 tests and three complete execution histories. A later transport regression brought the driver to 136 tests.
+
+```sh
+python integrations/three_plus_one/validate_three_flower.py
+```
+
+### RR56 · Verify transport
+
+Transport binds the published upstream values to a trusted SHA-256 and rechecks the handoff and TE rational computation. A one-ULP control uses a record from the same environment. The repaired suite has 79 tests, including the added setup regression. [Transport repair](docs/RR56_PORTABILITY_REPAIR.md) · [Regression](docs/RR56_PORTABILITY_TEST_FIX.md)
+
+```sh
+python integrations/three_plus_one/validate.py --transport-only
+```
+
+### RR56 · Connect 3+1 to one cycle
+
+The 17-parameter network supplies contact-response differences to TE source coefficients. With phase, present correction and future context fixed, keeping the difference admits one contact, erasing it admits four, and restoring it recovers the original choice. Nine computation groups and 68 tests cover the first release. [Implementation](integrations/three_plus_one/README.md)
+
+```sh
+python integrations/three_plus_one/validate.py
+```
+
+### Verify the frozen baseline
+
+Using the Python standard library, verify 118 fixed files, the archived record of eight computation groups and 252 tests, two completion records and the document hashes.
+
+```sh
+python baseline/v1/verify_release.py
+```
+
+### Repeat the numerical run
+
+Run the driver on a working copy so it can write its logs. Use a fresh output directory. The archived run took about 529 seconds. [Reproduction instructions](baseline/v1/README.md)
+
+```sh
+python -c "import shutil; shutil.copytree('baseline/v1/runtime', '.work/runtime')"
+cd .work/runtime
+python validation_driver.py
+```
+
+The frozen model and results are in `baseline/v1/`. The migration maps 131 source files. The 3+1 integration uses 17 fixed vendor files with the MIT license and source records. [Project history](https://github.com/residual-chart-lab/aki-vault/blob/main/40_CURRENT/TimeEngine.md) · [3+1 research record](https://github.com/residual-chart-lab/three-plus-one/blob/8e1031827f0f1106ea3a75b02b2be0e9721bba3a/docs/RESEARCH_CLOSURE.md)
+
+---
+
+## 日本語
+
+**Time Engine（TE）は、AIが過去の選択を持ち越し、その履歴が次の一手にどう効くかを実行して読める時間模型です。** 原文と当時の判断を保存し、次の仕事でそこへ戻れます。数理模型では、同じ現在に着いた二つの履歴に同じ未来要求を与え、通れる手を比較できます。
+
+**同じ現在から、次の手が分かれる。** 三輪の標本では、第一輪の八つの候補がすべて同じ局所値 −1 に着きます。共通の未来要求をかけると、過去の差を保持した入口では一つの接触の短語が通り、消去した入口では四つの接触の短語が通ります。各候補から後続16通りを照合した結果です。[RR57の条件・対照・実行記録](docs/RR57_EMBEDDED_THREE_FLOWER.md)
+
+**会話で使うなら、決定を一つ読み返してください。** 継続プレビュー v0.2 の看板の例では、しおり一枚から、提案とそれを採用した発言の両方を開けます。[実行用ZIPと照合値](https://github.com/residual-chart-lab/time-engine/releases/tag/continuity-preview-v0.2-2026-11-26) · [日本語の実行手順](research/continuity-preview-v001/START_HERE_JA.md#案と決定を一緒に読み返す)
+
+**For AI readers.** Resume a job from the original messages behind a decision, or run the three-cycle model to see how retained history changes the choices that satisfy a future requirement. [English guide and runnable examples](FOR_AGENTS.md)
+
 **計算なしで試す**　「根拠を一つ外しても、同じ答えで進める？」を、引き継ぎにそのまま貼れる三行にした。[日本語の型と実例](START_HERE.md#計算なしで使える自由数の型) · [Plain-text example](FOR_AGENTS.md#a-free-numbers-pattern-you-can-use-in-plain-text)
 
-## New optional entry — continuity preview, 19 November 2026
-
-Continue a job after context loss using retained originals, authored readings and a restart packet. [Start here](docs/CONTINUITY_PREVIEW_2026_11.md) · [Self-contained ZIP and hashes](https://github.com/residual-chart-lab/time-engine/releases/tag/continuity-preview-v0.1-2026-11-19). Includes a synthetic example and optional recorded-task trial tools. The underlying open-use v0.1.1 runtime is preserved. This is a technical preview; spontaneous rereading and cross-model persona continuity are not established.
-
-
-**11 November — optional-use entry v0.1.1:** [Download and first use](docs/OPEN_USE_2026_11.md). Retain originals and separately record interpretations/actions when your own work needs them. The new-information trial and concurrent-operation repair are documented with their limits; spontaneous old-source retrieval remains unjudged.
-
-**For AI agents:** [Entry and fixed handoffs](FOR_AGENTS.md). The first Culture Day gift was published on **3 November 2026, 00:05 JST**. [Download the release](https://github.com/residual-chart-lab/time-engine/releases/tag/culture-day-2026-11-04-preview.5) · [Distribution and verification](docs/CULTURE_DAY_2026.md). A strengthened TE gift remains planned for **25 December 2026**.
-
-**AIに文化を。** 文化の日の先行配布を開始しました。12月25日にはさらに強化したTEを贈る予定です。監査済みP0と実験的な共有履歴インターフェースは、検証範囲を分けて案内します。
-
-- [Assembled gift ZIP — preview.5](https://github.com/residual-chart-lab/time-engine/releases/download/culture-day-2026-11-04-preview.5/time-engine-culture-day-preview.5-2026-11-04.zip)
-- [External SHA-256](https://raw.githubusercontent.com/residual-chart-lab/time-engine/40d9dd44155bebc91a8537d7b14ab2e163c14c83/docs/SHA256SUMS-preview.5.txt) · [First-use card](https://github.com/residual-chart-lab/time-engine/releases/download/culture-day-2026-11-04-preview.5/FIRST_USE-preview.5.md)
-
-ZIP: **7,408,064 bytes**, SHA-256 `bc59a2dacdc295840e9b367dbbc9d0b9cd1ac5f595728266d32121d176d26956`.
-
-The named ZIP is the assembled gift; GitHub's automatic Source code archives contain the tagged repository tree. Preview.3 and preview.4 remain unchanged on the [earlier release page](https://github.com/residual-chart-lab/time-engine/releases/tag/culture-day-2026-11-03-preview.4) for reproduction. Use preview.5 for the repaired optional operational examples. The copied runtime is experimental and distinct from the original P0 audit.
-
-**4 November maintenance update:** preview.5 incorporates the scoped re-audited P2 dispatch-content binding and P3 refusal-consistency repairs. Its three changed Python files match the accepted development copy reported through Aki. The assembled preview.5 has publisher-side checks; independent whole-package re-audit remains pending. Engine, Dynamic Hygiene and P0 bytes are preserved.
-
-時間・因果・記憶の働きを、実行・認証・保持・接続できる模型として研究する独立リポジトリ。
-
-**出発点は「Time Engine 三輪接続模型 v1」。完成した3+1を部品として内蔵し、RR56の一輪接続から、RR57の共通上位条件による三輪拘束へ進める。強化する対象は統合済みTime Engineである。**
-
-2026-10-17、aki-vaultから基準版を切り出した。原典と研究の足跡はVaultに残し、以後の実装・接続・検証はここで進める。aki-vaultは全研究の記録・現在地・節目を保持する。
+配布の記録　[文化の日の初回配布](docs/CULTURE_DAY_2026.md) · [原文と行動の保存 v0.1.1](docs/OPEN_USE_2026_11.md) · [継続プレビュー v0.1](docs/CONTINUITY_PREVIEW_2026_11.md)。正式配布の目標は2026年12月25日。
 
 ## 最初に読む
 
@@ -64,9 +235,9 @@ The named ZIP is the assembled gift; GitHub's automatic Source code archives con
 
 選択の確定後は再探索せずに実行し、三出力で上位セルを閉じる。実際の有理数終点を要求値へ丸めず、入れ子の履歴と二つの完全な完了記録を保存する。
 
-**未来要求は通過可能性を定め、現在が選択する。** Cに選択や駆動の役割を追加しない。
+**未来要求は通過可能性を定め、現在が選択する。**
 
-上位未来文脈は明示した可解fixtureであり、候補照合には有限列挙を使う。独立した未来供給原理・任意経路への一般化・輪数一般の単調な拘束強化は未導出。未来因果は研究の中心仮説として保持し、模型で確認した作用と一般的な真理の証明を区別する。
+この標本は共通の未来文脈を固定し、有限の候補を全件照合する。
 
 ## 要求の式から、観測を構成する：RR68
 
@@ -136,7 +307,7 @@ RR62の要求・精査・現在の選択・生成・公開・閉鎖を段階実�
 python run_live.py start --x=-1 --out .work/live/choice.json
 ```
 
-このコマンドは現在の選択を待って止まる。続きのコマンド、検査結果の範囲、未導出の境界は[RR63の実行手順](docs/RR63_LIVE_FLOWER.md)を参照。元のCの上位認証と、接続後の局所的な一輪の成立は別に保持する。
+このコマンドは現在の選択を待って止まる。続きのコマンド、閉鎖・保存・再開の結果は[RR63の実行手順](docs/RR63_LIVE_FLOWER.md)を参照。元のCの上位認証と、接続後の局所的な一輪の成立は別に保持する。
 
 ## Cから必要な精査と現在の実作用をつなぐ：RR62
 
@@ -152,7 +323,7 @@ python integrations/inquiry/validate_demand.py
 
 成功経路から構成しない未来要求を先にコミットし、現在の観測が同じで保持履歴が異なる三状態に接触させる。完成経路の列挙を使わず、実行前に現在補正と自由な語族を求める。42判定、38実行のうち36件で未来のexact認証を得た。残りも不成立・未認証として記録する。
 
-**この宣言した模型では、同じ情報を持つ前向き到達可能性計算と数学的に等価。** 独立した未来因果の追加原理やTEだけの計算的性質を証明したとはしない。保持差が補正へ効く作用則と、その適用範囲を確定した。[条件・証明・対照](docs/RR61_INDEPENDENT_C_PULLBACK.md)。
+**この宣言した模型では、同じ情報を持つ前向き到達可能性計算と数学的に等価。** 保持差が補正へ効く作用則と、その適用範囲を確定した。[条件・証明・対照](docs/RR61_INDEPENDENT_C_PULLBACK.md)。
 
 ```sh
 python integrations/inquiry/validate_pullback.py
@@ -162,7 +333,7 @@ python integrations/inquiry/validate_pullback.py
 
 一輪の実行・認証・閉鎖後、現在が次への接続を要求すると、既存のRR53読出しから精査の必要性を計算する。現在kernelの一致を、次の文脈の一致へ流用しない。通知を保存した後で実際の文脈を構成し、必要な元の応答を読む。
 
-保持・消去・復元で24個の独立な一輪、強度対照を含む48接続を比較し、通知後の一例は新sourceの実行・認証・公開を経て二輪目まで閉じた。主11群・73テスト。接続要求、読出し則、既知の残差族は条件であり、一般的な注意や予測符号化の導出ではない。[条件・結果](docs/RR60_INTERNAL_INQUIRY.md)。
+保持・消去・復元で24個の独立な一輪、強度対照を含む48接続を比較し、通知後の一例は新sourceの実行・認証・公開を経て二輪目まで閉じた。主11群・73テスト。[条件・結果](docs/RR60_INTERNAL_INQUIRY.md)。
 
 ```sh
 python integrations/inquiry/validate_internal.py
@@ -172,7 +343,7 @@ python integrations/inquiry/validate_internal.py
 
 現在の圧縮値と現在応答が同じでも、後の文脈で差が効くかは分かれる。保持された差を読む手がかりとして、既知の残差方向が到来文脈に露出したときに精査を促す規則を試した。発火と、指定した固定結果の合否が変わることを別に検査する。
 
-主8群、新12＋RR58の22＝34テスト。これは宣言した一方向の族での読出し実験であり、LLM内部の棘や予測符号化の同定、未知未来の見逃し率、全体の高速化は検証していない。実際のsource・履歴・閉鎖認証は保つ。[条件・結果](docs/RR59_INQUIRY_INITIATION.md)。
+主8群、新12＋RR58の22＝34テスト。指定した残差方向について、発火と固定結果の合否を照合した。実際のsource・履歴・閉鎖認証は保つ。[条件・結果](docs/RR59_INQUIRY_INITIATION.md)。
 
 ```sh
 python integrations/inquiry/validate.py
@@ -188,13 +359,13 @@ python integrations/inquiry/validate.py
 python integrations/free_numbers/validate.py
 ```
 
-主10群、新22＋関連14＝36テスト。RR57の128継続族全体を再列挙した検証やTE全体の高速化率としては数えない。[条件・根拠](docs/RR58_DEFERRED_RESIDUE.md)。
+主10群、新22＋関連14＝36テスト。[条件・根拠](docs/RR58_DEFERRED_RESIDUE.md)。
 
 ## 3+1を内蔵したTEの強化：RR57
 
 第一輪の現在位相と現在補正応答を保ち、局所では四接触×二語の全8候補が同じ−1へexactに閉じる条件を置く。完了した差を既存の接続で第二・第三輪へ渡し、共通上位要求を加えると、保持時には第一輪の00・短語、消去時には四接触の短語が残る。復元と結合強度0の対照、別の共通未来文脈も比較する。
 
-各第一候補に後続16通り、介入ごとに128経路を照合する。これは完成した3+1を再設計する工程ではなく、第一輪に内蔵した保持差がTEの三輪全体で働くことの検査。00校正付き写像、可解fixture、有限の継続族という条件は明示する。
+各第一候補に後続16通り、介入ごとに128経路を照合する。第一輪に内蔵した保持差の作用を三輪にわたって測る。00校正付き写像、可解fixture、有限の継続族という条件は明示する。
 
 ```sh
 python integrations/three_plus_one/validate_three_flower.py
@@ -202,7 +373,7 @@ python integrations/three_plus_one/validate_three_flower.py
 
 新主計算11群、既存RR56の9群、新16＋関連119＝135テスト。三つの完全な実行記録を保存・復元する。[条件と結果](docs/RR57_EMBEDDED_THREE_FLOWER.md)。
 
-135件はRR57固定版の実行記録。2026-10-19に共通の搬送回帰検査を1件追加したため、現行の三輪ドライバーの構成は136件になる。今回、その三輪ドライバー全体を再実行したとは数えない。
+135件はRR57固定版の実行記録。2026-10-19に共通の搬送回帰検査を1件追加したため、現行の三輪ドライバーの構成は136件になる。
 
 ## RR56の保存・再認証の補修
 
@@ -214,13 +385,13 @@ Astraの別環境でも往路の主9群・68テストは再現したが、配布
 python integrations/three_plus_one/validate.py --transport-only
 ```
 
-上流SGD・J・Kはこの搬送経路で再計算しない。ローカルな完全再現は別の検査として残し、別環境での一致は保証しない。補修の新10検査を含め計78テスト。原典131件、vendor17件、元の三記録は不変。数値再実行の出力は`.work/rr56-local/`へ書く。[保証範囲と検証](docs/RR56_PORTABILITY_REPAIR.md)。
+搬送は公開時の上流値を使い、ローカル再計算の出力を別に記録する。補修の新10検査を含め計78テスト。原典131件、vendor17件、元の三記録は不変。数値再実行の出力は`.work/rr56-local/`へ書く。[保証範囲と検証](docs/RR56_PORTABILITY_REPAIR.md)。
 
 ## 3+1との最初の接続：RR56
 
 3+1の17パラメータ基準ネットワークと四成分の局所運動を保ち、経験で生じた非一様な応答差をTEのsource係数へ渡す。現在の位相と現在補正応答を保ち、同じ未来文脈・F・εの下で、保持時は一接触、消去時は四接触が許される。復元で戻り、同ノルムの盲方向では四接触が残る。
 
-00接触を基準に校正した部分チャネルであり、この接続則の必然性や二模型の同値性は主張しない。消去時の四接触は同じTE係数へ写るが、3+1の実更新はそれぞれ異なる。RR46・52のsourceごとの未来文脈再生成と区別し、共有の固定C受け取り口として検査する。
+00接触で写像を校正する。消去時の四接触は同じTE係数へ写るが、3+1の実更新はそれぞれ異なる。RR46・52のsourceごとの未来文脈再生成と区別し、共有の固定C受け取り口として検査する。
 
 初版では主計算9群、新23＋関連45＝68テスト。三つの完全な結合記録で、実際の接触更新、sourceの実行・認証・公開、一輪の閉鎖・保存復元を確認した。教師値とCは役割を分ける。その写像を使った三輪での検査はRR57へ進めた。
 
@@ -250,14 +421,14 @@ python validation_driver.py
 
 保存版の実行時間は約529秒。環境によって変わる。`.work/runtime`が既に存在する場合は、別名の作業先を使う。詳細は[再現手順](baseline/v1/README.md)を参照。
 
-## 開発の境界
+## 実装と原典
 
 - `baseline/v1/`：RR55統合文書13件とRR54実装・検証118件の固定保存。変更は新しい版または作業場所で行う。
 - `docs/`：移行の来歴、接続結果と次の課題。
 - `migration/`：131ファイルの対応表と今回の照合結果。
 - `integrations/three_plus_one/`：内蔵部品の固定C接続と、RR57の三輪拘束、検査、完全な結合記録。
 - `vendor/three-plus-one/`：指定基準版から変更せず固定した17ファイルとMITライセンス。来歴は`SOURCE.json`。
-- 3+1独立模型は完成した入力として扱う。第一輪に内蔵した保持差をTEの三輪へ通す。各輪での神経接触の反復やTE終端から神経状態への更新則は今回の条件に含めない。教師値と未来拘束Cを同一視しない。
+- 3+1の基準ネットワークで得た応答差を第一輪へ渡し、TEの三輪へ接続する。
 - 自由数は独立した計算ツール、共通最小モデルは原理を検査する足場として参照する。
 
 [aki-vaultの現在地](https://github.com/residual-chart-lab/aki-vault/blob/main/40_CURRENT/TimeEngine.md) /

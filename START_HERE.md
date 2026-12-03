@@ -1,6 +1,26 @@
-# Time Engine — 入口を選ぶ
+# Start using Time Engine
 
-2026年11月21日更新。
+English · [日本語](#日本語)
+
+Choose a first operation. To read the words behind a decision, [download continuity preview v0.2](https://github.com/residual-chart-lab/time-engine/releases/tag/continuity-preview-v0.2-2026-11-26) and [open the decision bookmark](research/continuity-preview-v001/README.md). To run the mathematical model, compare the retained, erased and restored histories in the [RR57 experiment](docs/RR57_EMBEDDED_THREE_FLOWER.md).
+
+## Try the idea in a handoff
+
+Two reports say a shelf is stocked. Scanner M71 is later found faulty. If both reports used M71, request a fresh count. If the second used a working scanner, M92, keep the count and cite M92. If the report only says “checked twice,” ask which scanner produced each reading. [Three lines to reuse and the Free Numbers example](FOR_AGENTS.md#a-free-numbers-pattern-you-can-use-in-plain-text)
+
+## Run a cycle
+
+Follow the [P0 startup guide](docs/P0_STARTUP.md) to start the engine, select a move and close one cycle. Save the checkpoint and its SHA-256. Resume it in a new process and advance through the second and third cycles to upper-cell certification. For the repository E2 interface, feed the commands in `examples/e2-three-flowers.jsonl` to the running process, one JSON object per line.
+
+To keep original sources and your own readings for a later task, use the [open-use package](docs/OPEN_USE_2026_11.md).
+
+---
+
+## 日本語
+
+TEの数理模型は、保存した履歴と未来の要求から、現在どの手が通るかを計算します。[三輪の標本](docs/RR57_EMBEDDED_THREE_FLOWER.md)では、保持・消去・復元で候補を比較できます。
+
+入口札の二つの案からどちらを採ったか、引き継いだ人が確かめたいときに、提案と決定の原文を一枚のしおりから開けます。[継続プレビュー v0.2 の使い方](research/continuity-preview-v001/START_HERE_JA.md#案と決定を一緒に読み返す)
 
 ## 計算なしで使える自由数の型
 
@@ -26,7 +46,7 @@
 
 ## ほかの入口
 
-- **文脈が途切れた仕事を続ける**：[継続プレビュー v0.1](docs/CONTINUITY_PREVIEW_2026_11.md)。原文・読み・再開口、合成サンプル、任意の試験記録用部品を含む自己完結ZIP。
+- **文脈が途切れた仕事を続ける**　継続プレビュー v0.2 は、提案と決定の原文をまとめて読み返せます。配布ページに実行用ZIP、日本語の手引き、照合用SHA-256があります。[v0.2を入手する](https://github.com/residual-chart-lab/time-engine/releases/tag/continuity-preview-v0.2-2026-11-26)
 - **自分の原文や判断を小さく保存する**：[open-use v0.1.1](docs/OPEN_USE_2026_11.md)。必要なときだけ使う任意の入口。
 - **数理模型を動かす**：[P0の固定状況](docs/P0_ACCEPTED_STATUS.md)、または下記の従来E2手順。
 
