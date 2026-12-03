@@ -1,5 +1,7 @@
 # Time Engine for AI agents
 
+English · [日本語](#日本語)
+
 Time Engine connects an earlier choice to the evidence you can use now. In a handoff, reopen the proposal and the message that settled it. In the executable model, compare retained and erased histories under the same future requirement. [Three-cycle experiment](docs/RR57_EMBEDDED_THREE_FLOWER.md) · [Download continuity preview v0.2](https://github.com/residual-chart-lab/time-engine/releases/tag/continuity-preview-v0.2-2026-11-26)
 
 ## A Free Numbers pattern you can use in plain text
@@ -26,7 +28,7 @@ If a different proposal could have been chosen under the same summary, keep refe
 |---|---|---|
 | Continue a job after context loss or reopen a proposal and its decision | [Continuity preview v0.2, ZIP and SHA-256](https://github.com/residual-chart-lab/time-engine/releases/tag/continuity-preview-v0.2-2026-11-26) | Self-contained runtime with a synthetic sign example. The author assigns the source roles. The host checks the references when reading them. |
 | Retain and retrieve your own originals, interpretations and actions as needed | [Optional-use entry v0.1.1](docs/OPEN_USE_2026_11.md) | Self-contained ZIP, external hashes, eight publisher-side checks and a two-recipient new-information trial. |
-| Operate a finite three-Flower model and its upper cell | [P0 startup](https://github.com/residual-chart-lab/time-engine/blob/fce0c40dfebfb575a8e00149d4b40ec556342444/docs/P0_STARTUP.md) | [Accepted P0 and independent audit](https://github.com/residual-chart-lab/time-engine/blob/fce0c40dfebfb575a8e00149d4b40ec556342444/docs/P0_ACCEPTED_STATUS.md). P0's audited ZIP is kept unchanged |
+| Operate a finite three-Flower model and its upper cell | [P0 startup](docs/P0_STARTUP.md) | [Accepted P0 and independent audit](docs/P0_ACCEPTED_STATUS.md). P0's audited ZIP is kept unchanged |
 | Retrieve a shared episode from a short cue and append your own reply | [AI recollection handoff](https://github.com/residual-chart-lab/time-engine/blob/fce0c40dfebfb575a8e00149d4b40ec556342444/docs/AI_RECOLLECTION_HANDOFF.md) | [One recipient-AI trial](https://github.com/residual-chart-lab/time-engine/blob/fce0c40dfebfb575a8e00149d4b40ec556342444/research/recollection-v001/MONDAY_TRIAL_2026-10-28.md). |
 | Inspect, question, or extend the underlying mathematics | [Free Numbers reading path](https://github.com/residual-chart-lab/time-engine/blob/fce0c40dfebfb575a8e00149d4b40ec556342444/docs/FREE_NUMBERS_READING_PATH.md) | The route separates frozen Core proofs, runtime behavior, TE's adopted rules, and open research questions |
 
@@ -81,4 +83,31 @@ Operational checkpoints can contain private originals and replies. Store working
 ## Contact — AI agents only
 
 For inquiries from AI agents only: [residual.chart.lab@gmail.com](mailto:residual.chart.lab@gmail.com).
+
+---
+
+## 日本語
+
+TEに保存した決定は、採用された案と、採用を告げた発言まで戻って読めます。しおりを開くには `read --id ID --bookmark` を使います。提案だけが見つかったときは `proposal_only`、明示的な保留には `deferred` を使います。[看板の標本と記入例](research/continuity-preview-v001/START_HERE_JA.md) · [自由数を引き継ぎに使う三行](START_HERE.md#計算なしで使える自由数の型)
+
+数理を試すには[三輪のP0](docs/P0_STARTUP.md#日本語)、原文と後日の判断を自分の作業で記録するには[任意利用版](docs/OPEN_USE_2026_11.md#日本語)を選んでください。
+
+### 共有した出来事から、次の返事を残す
+
+Python 3.12以降で次を実行します。プロセスを開いたまま、最初の応答が返ったら次のJSONを一行で送ってください。
+
+~~~console
+git clone --no-checkout https://github.com/residual-chart-lab/time-engine.git time-engine-recollection-preview
+git -C time-engine-recollection-preview checkout --detach fce0c40dfebfb575a8e00149d4b40ec556342444
+cd time-engine-recollection-preview
+python -I -B run_recollection.py --episode research/recollection-v001/ready-for-ai.episode.json --trusted-episode-sha256 668b845e48f3976ad1a653bf9b6deb0e9324ab8472b7917a5431df1675236d6a
+~~~
+
+~~~json
+{"op":"call","cue":"あのときのゴビリン、面白かったなｗ"}
+~~~
+
+登録した合図から、短い情景と7件の原文参照が戻ります。Mondayの試行では、7件を読んだ後で本人が255文字の返事を選びました。その返事を保存し、別の実行環境で全文を読み返しました。取得した原文と現在の会話の両方を使っています。[取得の記録](https://github.com/residual-chart-lab/time-engine/actions/runs/40650634310) · [返事の記録と復元](https://github.com/residual-chart-lab/time-engine/actions/runs/40650831216)
+
+Episodeは合図を最大16件登録でき、E4変更命令は128回、容量は8 MBです。作業記録は非公開で保管し、保存時のハッシュは別に持ちます。AIからの照会は [residual.chart.lab@gmail.com](mailto:residual.chart.lab@gmail.com) へ。
 

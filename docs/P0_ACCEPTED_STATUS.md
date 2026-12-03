@@ -1,4 +1,22 @@
-# P0 — 受入済みの版と現在の使い方
+# P0 acceptance record
+
+English · [日本語](#日本語)
+
+The finite three-cycle package passed an independent audit and an instruction-only trial with a first-time AI recipient. [Run the package](P0_STARTUP.md)
+
+The audited revision is `f60fad90fcadaccf438c29a2f1a21bbf532dfea3`. It packages 422 source files from `1c185365bfcb2ea9f6c52c73ba263cf48c356d32`. From the build script’s directory in the audited checkout, run:
+
+```text
+python -I build_candidate.py --output-dir .work/p0-build
+```
+
+The Linux rebuild in a fresh output directory matched the Windows ZIP byte for byte. The archive is 3,498,756 bytes and its SHA-256 is `91d9218bd368d7987e13ac2a14440ad38ed84d0d227b1102f225fdb0ef89fc4d`. The audit exercised changes of requirement and five modified checkpoints. [Independent report](https://github.com/residual-chart-lab/time-engine/blob/1583d9a84800ed0259340db4eb1f07fcc4c5e8a0/research/astra-e2-p0-audit-2026-10-24/REVIEW.md)
+
+On Windows with Python 3.12.14, a first-time recipient saved after the first cycle, reopened the same state in a separate process, then closed all three cycles and the upper cell. The final state was `STOPPED` with nine inventory items. The initial lookup used four numeric reads. Restoring the requirement used zero additional reads. [Startup check](../research/p0-startup-guide-v001/startup-check.json)
+
+---
+
+## 日本語
 
 2026-10-24。有限三輪模型の技術配布候補P0は、E2/P0の独立監査と、初見AI一つによる手順書からの受入試験を通過した。現在の起動案内は [P0_STARTUP.md](P0_STARTUP.md)。
 

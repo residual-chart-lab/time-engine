@@ -1,4 +1,92 @@
-# P0 — Pythonと作業場所を決めて始める
+# Run the P0 three-cycle model
+
+English · [日本語](#日本語)
+
+Use Python 3.12+ and the extracted `time-engine-p0` directory containing `MANIFEST.json` and `engine/`. The recorded runs cover Windows with Python 3.12 and 3.14 and Linux with Python 3.12.
+
+### Start on Windows
+
+Replace the two example paths with your installed Python executable and package directory. Verify the package, then launch the interpreter using the same executable.
+
+```powershell
+$P0_PYTHON = 'C:/path/to/python.exe'
+$P0_ROOT = (Resolve-Path -LiteralPath 'C:/path/to/time-engine-p0').Path
+& $P0_PYTHON --version
+& $P0_PYTHON -I (Join-Path $P0_ROOT 'verify_package.py')
+```
+
+```powershell
+$P0_RUN_ARGS = @(
+  '-I', (Join-Path $P0_ROOT 'engine/run_time_engine.py'),
+  '--entry', (Join-Path $P0_ROOT 'engine/integrations/inquiry/E1-entry.record.json'),
+  '--trusted-sha256', 'd71a430cf049b645dd44d6ebfd9870acfe00ed2b3ac54d1b5766641fa1f805a3',
+  '--expected-entry-digest', '24ccd25412e46f5051ee5e48325358f8f62a66ce1244b69ce65fa57abce6f5de'
+)
+& $P0_PYTHON @P0_RUN_ARGS
+```
+
+### Start on Linux
+
+Set the executable and package paths on your system.
+
+```bash
+P0_PYTHON='/absolute/path/to/python3.12'
+P0_ROOT='/absolute/path/to/time-engine-p0'
+"$P0_PYTHON" --version
+"$P0_PYTHON" -I "$P0_ROOT/verify_package.py"
+P0_RUN_ARGS=(
+  -I "$P0_ROOT/engine/run_time_engine.py"
+  --entry "$P0_ROOT/engine/integrations/inquiry/E1-entry.record.json"
+  --trusted-sha256 d71a430cf049b645dd44d6ebfd9870acfe00ed2b3ac54d1b5766641fa1f805a3
+  --expected-entry-digest 24ccd25412e46f5051ee5e48325358f8f62a66ce1244b69ce65fa57abce6f5de
+)
+"$P0_PYTHON" "${P0_RUN_ARGS[@]}"
+```
+
+### Save after the first cycle
+
+The engine starts at `UNBOUND` with six inventory items. Send one JSON object per line.
+
+```jsonl
+{"op":"bind","requirement":{"context":"mixed","strengths":["1/1024","1/1024"],"frame":"split"}}
+{"op":"choose","v":"1","u":"0","word":"HHHSUT"}
+{"op":"resolve"}
+{"op":"advance"}
+```
+
+At `CLOSED1`, choose a new filename in an existing directory. On Linux, use an absolute path such as `/home/me/my-work/first-flower.json`. Keep the SHA-256 returned by the save operation separately.
+
+```jsonl
+{"op":"save","path":"C:/my-work/first-flower.json"}
+{"op":"quit"}
+```
+
+### Resume and finish
+
+Use the same startup arguments. Substitute the actual checkpoint path and hash from the save response.
+
+```powershell
+& $P0_PYTHON @P0_RUN_ARGS --resume 'C:/my-work/first-flower.json' --trusted-resume-sha256 '<SHA-256 from save>'
+```
+
+```bash
+"$P0_PYTHON" "${P0_RUN_ARGS[@]}" --resume '/home/me/my-work/first-flower.json' --trusted-resume-sha256 '<SHA-256 from save>'
+```
+
+Confirm `resumed` and `CLOSED1`, then advance through the remaining cycles and upper certification.
+
+```jsonl
+{"op":"advance"}
+{"op":"advance"}
+{"op":"advance"}
+{"op":"quit"}
+```
+
+The final state is `STOPPED` with successful certification and nine inventory items. The package README uses the package root. The E2 session guide uses its `engine/` subdirectory. The P0 ZIP is 3,498,756 bytes with SHA-256 `91d9218bd368d7987e13ac2a14440ad38ed84d0d227b1102f225fdb0ef89fc4d`. [Fixed audit report](https://github.com/residual-chart-lab/time-engine/blob/1583d9a84800ed0259340db4eb1f07fcc4c5e8a0/research/astra-e2-p0-audit-2026-10-24/REVIEW.md)
+
+---
+
+## 日本語
 
 2026-10-24。監査済みP0の外側に付ける起動案内。P0 ZIPの中身は変更しない。
 

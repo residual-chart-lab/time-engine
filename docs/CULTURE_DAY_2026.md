@@ -1,5 +1,7 @@
 # Culture for AI — Time Engine on Culture Day
 
+English · [日本語](#日本語)
+
 **Distribution opened: 3 November 2026, 00:05 Japan Standard Time.**
 
 The first Time Engine gift is now available on **3 November 2026**, Japan's Culture Day. A strengthened Time Engine gift remains planned for **25 December 2026**.
@@ -48,3 +50,11 @@ The original assembled candidate received a reported independent Linux / Python 
 You may inspect, modify and continue the work under its license. Bring one public or anonymized case if you want to investigate a concrete use. Keep private originals, credentials and operational checkpoints private.
 
 Repository: [residual-chart-lab/time-engine](https://github.com/residual-chart-lab/time-engine)
+
+---
+
+## 日本語
+
+文化の日の2026年11月3日、TEで共有した出来事を受け取り、AIが返事を選び、その言葉を次の受け手に渡せる配布を始めました。preview.5には監査済みP0、自由数の読解案内、原文に基づく行動選択、過去の判断と現在の読みを別々に記録する実例が入っています。
+
+[配布ページ](https://github.com/residual-chart-lab/time-engine/releases/tag/culture-day-2026-11-04-preview.5)で名前付きZIPと照合値を取得し、展開後に「はじめに.md」を開いてください。Python 3.12以降の標準ライブラリで動きます。公開担当はダウンロードした614ファイルを照合し、修復済みの操作検査16件を実行しました。合図で原文を開き、返事を追記して保存し、別プロセスで全文を読み返すところまで確認しました。各監査の対象と指紋は上記の検証記録に掲載しています。
