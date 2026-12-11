@@ -1,0 +1,73 @@
+{
+  "rr61_input_sha256": "4656807bc1229acd8318ee372303f744eadd877c25be6987359b06b9845f40f5",
+  "receipts": [
+    {
+      "round": 4,
+      "head": 3,
+      "target": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "endpoint": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "output_level": 3,
+      "route": "produced",
+      "stock_before": 7,
+      "stock_after": 8,
+      "tested_one": 7,
+      "tested_two": 49,
+      "executed_word": [
+        3,
+        7
+      ],
+      "events": [
+        "boundary-requested",
+        "context-arrived",
+        "correction-planned",
+        "lower-cell-closed",
+        "same-level-operation-published",
+        "upper-cell-closed:produced"
+      ]
+    },
+    {
+      "round": 5,
+      "head": 7,
+      "target": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "endpoint": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "output_level": 3,
+      "route": "produced",
+      "stock_before": 8,
+      "stock_after": 9,
+      "tested_one": 8,
+      "tested_two": 64,
+      "executed_word": [
+        7,
+        8
+      ],
+      "events": [
+        "boundary-requested",
+        "context-arrived",
+        "correction-planned",
+        "lower-cell-closed",
+        "same-level-operation-published",
+        "upper-cell-closed:produced"
+      ]
+    }
+  ]
+}
