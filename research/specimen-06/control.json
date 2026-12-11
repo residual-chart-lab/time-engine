@@ -1,0 +1,40 @@
+{
+  "before_publication": "rejected",
+  "after_publication": "accepted",
+  "same_operation_at_both_positions": true,
+  "uninstrumented_replays": 2,
+  "fixed_head_control": {
+    "round": 5,
+    "head": 3,
+    "target": [
+      "-1",
+      "0",
+      "0",
+      "0"
+    ],
+    "endpoint": [
+      "-1",
+      "0",
+      "0",
+      "0"
+    ],
+    "output_level": 3,
+    "route": "produced",
+    "stock_before": 8,
+    "stock_after": 9,
+    "tested_one": 8,
+    "tested_two": 64,
+    "executed_word": [
+      3,
+      8
+    ],
+    "events": [
+      "boundary-requested",
+      "context-arrived",
+      "correction-planned",
+      "lower-cell-closed",
+      "same-level-operation-published",
+      "upper-cell-closed:produced"
+    ]
+  }
+}
