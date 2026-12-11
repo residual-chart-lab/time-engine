@@ -1,3 +1,4 @@
 # Preserve the byte-exact frozen evidence, including original line endings.
 baseline/v1/** -text
 integrations/inquiry/RR61-inputs.json text eol=lf
+integrations/three_plus_one/records/*.record.json text eol=lf
