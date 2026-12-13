@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "tests": 8,
+  "manifest_files": null,
+  "unchanged_engine_files": 548,
+  "unchanged_transport_files": 2,
+  "scope": "new optional entry only; not a new audit of P0 or the full mathematical core"
+}

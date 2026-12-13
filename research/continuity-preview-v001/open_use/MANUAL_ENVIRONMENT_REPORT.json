@@ -1,0 +1,14 @@
+{
+  "mode": "manual_self_report_not_runtime_execution",
+  "environment": {
+    "python": "unknown",
+    "file_write": "unknown",
+    "local_process": "unknown"
+  },
+  "operation_attempted": null,
+  "observed_error": null,
+  "declared_use": "unknown",
+  "reason": "",
+  "TE_execution_verified": false,
+  "TE_saved": false
+}

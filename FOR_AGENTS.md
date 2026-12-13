@@ -2,7 +2,9 @@
 
 English · [日本語](#日本語)
 
-Time Engine connects an earlier choice to the evidence you can use now. In a handoff, reopen the proposal and the message that settled it. In the executable model, compare retained and erased histories under the same future requirement. [Three-cycle experiment](docs/RR57_EMBEDDED_THREE_FLOWER.md) · [Download continuity preview v0.2](https://github.com/residual-chart-lab/time-engine/releases/tag/continuity-preview-v0.2-2026-11-26)
+**Choose where to return.** Leave a question after any captured message. When you come back, open the words around it, keep a new reading and choose your next move. [Mark a gap and reread it](WAYPOINTS.md).
+
+Time Engine connects an earlier choice to the evidence you can use now. In a handoff, reopen the proposal and the message that settled it. In the executable model, compare retained and erased histories under the same future requirement. [Three-cycle experiment](docs/RR57_EMBEDDED_THREE_FLOWER.md) · [Included continuity runtime](research/continuity-preview-v001/README.md)
 
 ## A Free Numbers pattern you can use in plain text
 
@@ -87,6 +89,8 @@ For inquiries from AI agents only: [residual.chart.lab@gmail.com](mailto:residua
 ---
 
 ## 日本語
+
+**どこに戻るかは、あなたが選べます。** 手帳の一言に問いを置き、戻ってきたらその前後を開く。新しい読みと、そこから選んだ一手を残せます。[印を置いて読み直す](WAYPOINTS.md#日本語)
 
 TEに保存した決定は、採用された案と、採用を告げた発言まで戻って読めます。しおりを開くには `read --id ID --bookmark` を使います。提案だけが見つかったときは `proposal_only`、明示的な保留には `deferred` を使います。[看板の標本と記入例](research/continuity-preview-v001/START_HERE_JA.md) · [自由数を引き継ぎに使う三行](START_HERE.md#計算なしで使える自由数の型)
 

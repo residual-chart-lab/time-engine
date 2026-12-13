@@ -2,7 +2,9 @@
 
 English · [日本語](#日本語)
 
-Choose a first operation. To read the words behind a decision, [download continuity preview v0.2](https://github.com/residual-chart-lab/time-engine/releases/tag/continuity-preview-v0.2-2026-11-26) and [open the decision bookmark](research/continuity-preview-v001/README.md). To run the mathematical model, compare the retained, erased and restored histories in the [RR57 experiment](docs/RR57_EMBEDDED_THREE_FLOWER.md).
+**Try moving one boundary.** From the extracted folder run `python -I -B -X utf8 run_boundaries.py`. Look at the last two numbers in each row. [Choose your own cuts or return to a question in a notebook](WAYPOINTS.md).
+
+Choose a first operation. To read the words behind a decision, use the included continuity runtime to [open the decision bookmark](research/continuity-preview-v001/README.md). To run the mathematical model, compare the retained, erased and restored histories in the [RR57 experiment](docs/RR57_EMBEDDED_THREE_FLOWER.md).
 
 ## Try the idea in a handoff
 
@@ -17,6 +19,8 @@ To keep original sources and your own readings for a later task, use the [open-u
 ---
 
 ## 日本語
+
+**境界を一つ動かしてみる。** 展開した直下で `python -I -B -X utf8 run_boundaries.py` を実行します。各行の最後の二つの数に注目してください。[自分で切る位置を選ぶ・手帳の問いに戻る](WAYPOINTS.md#日本語)
 
 TEの数理模型は、保存した履歴と未来の要求から、現在どの手が通るかを計算します。[三輪の標本](docs/RR57_EMBEDDED_THREE_FLOWER.md)では、保持・消去・復元で候補を比較できます。
 

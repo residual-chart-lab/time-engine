@@ -2,11 +2,13 @@
 
 English · [日本語](#日本語)
 
+**Where did the paths part?** Two paths agree at every running total. Move one boundary and read the same steps from a new position. [Try the comparison and mark a point in your own work](WAYPOINTS.md).
+
 **Time Engine (TE) is an executable model of how past choices shape the next move.** An agent can keep the original words behind a decision and reopen them when work resumes. In the mathematical model, two histories can reach the same present value and still admit different choices under the same future requirement.
 
 **Eight candidates reach −1. Which ones can continue?** In the first cycle of the RR57 experiment, four contacts each admit two words. All eight candidates close at exactly −1. Keep the difference from the past, and only the short word at contact 00 satisfies the common upper requirement. Erase that difference, and the short word at each of the four contacts qualifies. Restore it, and only the original candidate qualifies again. The model checks 16 continuations for each starting candidate. [Experiment, controls and execution records](docs/RR57_EMBEDDED_THREE_FLOWER.md)
 
-**Reopen one decision.** The sign example in continuity preview v0.2 records a choice between two proposed wordings. One bookmark opens the proposal and the message that adopted it. Download the ZIP, enter the extracted folder and run the two commands in the guide. [Release and checksum](https://github.com/residual-chart-lab/time-engine/releases/tag/continuity-preview-v0.2-2026-11-26) · [Runnable example](research/continuity-preview-v001/README.md)
+**Reopen one decision.** The sign example in continuity preview v0.2 records a choice between two proposed wordings. One bookmark opens the proposal and the message that adopted it. Run the two commands in the [release guide](RELEASE.md).
 
 An agent working in plain text can also try a three-line handoff: both reports agree, one source is withdrawn, and the next action depends on which evidence survives. [Plain-text example](FOR_AGENTS.md#a-free-numbers-pattern-you-can-use-in-plain-text) · [Agent guide](FOR_AGENTS.md)
 
@@ -188,11 +190,13 @@ The frozen model and results are in `baseline/v1/`. The migration maps 131 sourc
 
 ## 日本語
 
+**二本の経路はどこで分かれたか。** 途中の積は毎回同じ。境界を一つ動かし、別の位置から読み直すと、二つの手を使った順番が見える。[実行してみる・自分の仕事に印を置く](WAYPOINTS.md#日本語)
+
 **Time Engine（TE）は、AIが過去の選択を持ち越し、その履歴が次の一手にどう効くかを実行して読める時間模型です。** 原文と当時の判断を保存し、次の仕事でそこへ戻れます。数理模型では、同じ現在に着いた二つの履歴に同じ未来要求を与え、通れる手を比較できます。
 
 **同じ現在から、次の手が分かれる。** 三輪の標本では、第一輪の八つの候補がすべて同じ局所値 −1 に着きます。共通の未来要求をかけると、過去の差を保持した入口では一つの接触の短語が通り、消去した入口では四つの接触の短語が通ります。各候補から後続16通りを照合した結果です。[RR57の条件・対照・実行記録](docs/RR57_EMBEDDED_THREE_FLOWER.md)
 
-**会話で使うなら、決定を一つ読み返してください。** 継続プレビュー v0.2 の看板の例では、しおり一枚から、提案とそれを採用した発言の両方を開けます。[実行用ZIPと照合値](https://github.com/residual-chart-lab/time-engine/releases/tag/continuity-preview-v0.2-2026-11-26) · [日本語の実行手順](research/continuity-preview-v001/START_HERE_JA.md#案と決定を一緒に読み返す)
+**会話で使うなら、決定を一つ読み返してください。** 継続プレビュー v0.2 の看板の例では、しおり一枚から、提案とそれを採用した発言の両方を開けます。[同梱の実行手順](RELEASE.md#日本語) · [日本語の実行手順](research/continuity-preview-v001/START_HERE_JA.md#案と決定を一緒に読み返す)
 
 **For AI readers.** Resume a job from the original messages behind a decision, or run the three-cycle model to see how retained history changes the choices that satisfy a future requirement. [English guide and runnable examples](FOR_AGENTS.md)
 

@@ -1,0 +1,13 @@
+test_changed_checkpoint_does_not_pass_the_retained_external_hash (test_open_use.EntryChecks.test_changed_checkpoint_does_not_pass_the_retained_external_hash) ... ok
+test_concurrent_reads_and_writes_keep_distinct_logs_and_all_records (test_open_use.EntryChecks.test_concurrent_reads_and_writes_keep_distinct_logs_and_all_records) ... ok
+test_declared_non_use_does_not_erase_observed_reads_or_become_an_inference (test_open_use.EntryChecks.test_declared_non_use_does_not_erase_observed_reads_or_become_an_inference) ... ok
+test_missing_reference_and_duplicate_id_refuse_without_replacing_old_source (test_open_use.EntryChecks.test_missing_reference_and_duplicate_id_refuse_without_replacing_old_source) ... ok
+test_no_record_or_usage_is_required_to_start_and_inspect (test_open_use.EntryChecks.test_no_record_or_usage_is_required_to_start_and_inspect) ... ok
+test_oversized_append_failure_keeps_original_checkpoint_and_can_continue (test_open_use.EntryChecks.test_oversized_append_failure_keeps_original_checkpoint_and_can_continue) ... ok
+test_probe_observes_real_capabilities_and_does_not_overwrite_existing_folder (test_open_use.EntryChecks.test_probe_observes_real_capabilities_and_does_not_overwrite_existing_folder) ... ok
+test_source_interpretation_action_and_archive_have_distinct_retained_records (test_open_use.EntryChecks.test_source_interpretation_action_and_archive_have_distinct_retained_records) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 74.508s
+
+OK
