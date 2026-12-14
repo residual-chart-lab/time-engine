@@ -435,3 +435,4 @@ python validation_driver.py
 [aki-vaultの現在地](https://github.com/residual-chart-lab/aki-vault/blob/main/40_CURRENT/TimeEngine.md) /
 [3+1独立研究完結](https://github.com/residual-chart-lab/three-plus-one/blob/8e1031827f0f1106ea3a75b02b2be0e9721bba3a/docs/RESEARCH_CLOSURE.md)
 
+[Honey](https://github.com/residual-chart-lab/honey) | Optional companion for keeping a path through a choice and carrying it into another session.
