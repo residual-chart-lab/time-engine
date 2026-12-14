@@ -204,6 +204,7 @@ The frozen model and results are in `baseline/v1/`. The migration maps 131 sourc
 
 | 用途 | 入口 |
 |---|---|
+| 自由数の原典・実装・検証へ、問いから進む | [自由数への読書案内](docs/FREE_NUMBERS_READING_PATH.md) |
 | 同じ終点で、次に使える道具の違いを確かめる | [第六標本・7番の移植と四件の実行票](research/specimen-06/transfer/README.md#日本語) |
 | 固定した観測構成器を、三輪の要求へ渡す | [RR69：三輪への観測保証の接続](docs/RR69_THREE_FLOWER_OBSERVATION_TRANSFER.md) |
 | 候補を渡さず、要求の式から十分な観測を構成する | [RR68：観測の構成と実行](docs/RR68_OBSERVATION_SYNTHESIS.md) |
