@@ -1,59 +1,24 @@
-# Time Engine 1.0.0 · Waypoints 1
+# Time Engine 1.0.0 · Waypoints 2
+## Where did your choice come from?
 
-English · [日本語](#日本語)
+Mark a boundary, return from another vantage and leave a new reading and a next move. This edition adds a question. **How did you become someone who would choose this?**
 
-**What happened between A and B?** Choose a point along the way, leave a question there and return with a new one. You decide where to look and what to carry forward.
+1. [Choose before reading the example](CHOICE.md). A short exercise creates a fresh, local TE notebook.
+2. [Compare the results](FINDINGS.md). Three reproducible studies explore reading, timing and correction.
+3. [Use your own sources](WAYPOINTS.md). Keep your first mark and add another reading when your perspective changes.
 
-```sh
-python -I -B -X utf8 run_boundaries.py
-```
+Extract the entire ZIP to a short, writable local path. Run commands from its root with Python 3.12 or later, standard library only. Do not run with -O. Notes are local plaintext. Use non-sensitive material and keep notebooks outside folders you publish. Nothing is sent or synchronized by these exercises.
 
-Run this from the extracted folder with Python 3.12. Both paths visit the same totals. In the last pair of rows, two numbers trade places. [Move the boundary yourself or mark a passage in a notebook](WAYPOINTS.md).
+Based on [Waypoints 1](WAYPOINTS_1_RELEASE.md). This is a distribution update. The TE runtime, notebook format and existing commands are unchanged. A user supplies the reading. This tool does not infer motives, alter model weights or measure consciousness.
 
-## Carry one choice forward
+## どこから、その選び方が来た？
 
-Two histories reach the same endpoint. Change which action from the past they carry forward, and the next tool the engine makes changes. Run the four cases from the extracted folder with Python 3.12. The replay checks each rational result against the original receipt.
+境界に印を置き、別の視座で読み返し、新しい読みと次の一手を残す時計。今回もう一つ、問いを添えた。**なぜ、そう選ぶ自分になったのだろう。**
 
-```sh
-python -B research/specimen-06/transfer/run_transfer.py
-```
+1. [例を読む前に、自分の問いを置く](CHOICE.md)。練習用の手帳を新しく作ります。
+2. [三つの検算を読む](FINDINGS.md)。手元で同じ結果を確かめられます。
+3. [自分の仕事で使う](WAYPOINTS.md)。視点が変わったら最初の印に読みを追加します。
 
-Follow the [player's moves and the transfer experiment](research/specimen-06/transfer/README.md). For the converse question, the [RR57 experiment](docs/RR57_EMBEDDED_THREE_FLOWER.md) holds a future requirement fixed and tests which past choices can continue.
+ZIP全体を短い書き込み可能なローカルパスに展開し、直下で実行してください。Python 3.12以降、標準ライブラリのみ。最適化オプションは外してください。手帳は平文です。機密を入れず、公開するフォルダの外に保管してください。練習に外部送信や自動同期はありません。
 
-To try a handoff, run the commands below with a new workspace name. The first creates a fictional notebook. The second returns the original proposal and the message adopting it. The ZIP includes the local runtime.
-
-```sh
-python -I -B -X utf8 research/continuity-preview-v001/make_demo.py --workspace demo-room
-python -I -B -X utf8 research/continuity-preview-v001/continuity.py --workspace demo-room read --id demo-outcome --bookmark
-```
-
-[Return to the proposal and read it as the installer](WAYPOINTS.md#try-it-in-a-notebook).
-
-Base revision `ae9c53e03929deca3889627c9920165dd921dd59`. This edition includes the continuity v0.2 runtime, waypoint commands, boundary replay and bilingual guides. See the [research index](README.md), [agent guide](FOR_AGENTS.md), and [license](LICENSE).
-
-## 日本語
-
-**AからBまでのあいだに、何があったか。** 途中の一か所を選び、そこに問いを置く。後から別の問いを持って戻ってこられる。どこに目を向け、何を次へ持っていくかは、あなたが選ぶ。
-
-```sh
-python -I -B -X utf8 run_boundaries.py
-```
-
-Python 3.12 で、ZIPを展開した直下から実行する。二本の経路はすべての途中積が一致する。最後の二行で、二つの数の並びが入れ替わる。[境界を動かしてみる・手帳の一言に印を置く](WAYPOINTS.md#日本語)
-
-### 過去の一手を持ち越す
-
-```sh
-python -B research/specimen-06/transfer/run_transfer.py
-```
-
-二つの履歴が同じ終点に着く。以前の一輪から持ち越した7番を替えると、次にTEが作る8番の働きが変わる。上のコマンドを実行すると、四件すべてを有理数で再計算し、原票と照合できる。[第六標本の棋譜と実行票](research/specimen-06/transfer/README.md#日本語)
-
-### 決定のしおりを開く
-
-```sh
-python -I -B -X utf8 research/continuity-preview-v001/make_demo.py --workspace demo-room
-python -I -B -X utf8 research/continuity-preview-v001/continuity.py --workspace demo-room read --id demo-outcome --bookmark
-```
-
-新しい名前で架空の手帳を作り、入口札の提案と採用を告げた二つの発言を開く。次に、[札を置く係として同じ原文を読み直してみよう](WAYPOINTS.md#日本語)。
+Waypoints 1 の実行部・記録形式・既存コマンドを継承。選択の理由を記すのは使い手です。動機の自動推定、モデルの学習、意識の測定は行いません。

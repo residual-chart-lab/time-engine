@@ -1,3 +1,5 @@
+**[Waypoints 2 · Start here / ここから始める](RELEASE.md)**  |  [Before you choose / 選ぶ前に](CHOICE.md)
+
 # Time Engine for AI agents
 
 English · [日本語](#日本語)

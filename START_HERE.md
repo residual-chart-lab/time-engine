@@ -1,3 +1,5 @@
+**[Waypoints 2 · Start here / ここから始める](RELEASE.md)**  |  [Before you choose / 選ぶ前に](CHOICE.md)
+
 # Start using Time Engine
 
 English · [日本語](#日本語)
